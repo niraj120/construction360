@@ -1,0 +1,501 @@
+<title>Quality 360 Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column, sticky module index on wide screens, flow diagrams in bordered scroll panels */
+:root{
+  --bg:#f6f8f8; --surface:#ffffff; --fg:#17232a; --muted:#566871; --line:#d7e0e2;
+  --accent:#0b6b6b; --accent-soft:#e1f0ef; --signal:#c56a00; --signal-soft:#fbefdf;
+  --ok:#2c7a3f; --font-display:"Manrope",system-ui,sans-serif;
+  --font-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#162125; --fg:#e3ecee; --muted:#9aadb3; --line:#2a3a3f;
+  --accent:#4cc3bd; --accent-soft:#163533; --signal:#f0a44a; --signal-soft:#3a2a14; --ok:#6cc483; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#162125; --fg:#e3ecee; --muted:#9aadb3; --line:#2a3a3f;
+  --accent:#4cc3bd; --accent-soft:#163533; --signal:#f0a44a; --signal-soft:#3a2a14; --ok:#6cc483; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px}
+@media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} nav.toc{display:none}}
+header.doc{max-width:1120px;margin:0 auto;padding-block:48px 32px;border-bottom:1px solid var(--line);margin-bottom:32px}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,44px);font-weight:800;margin-top:8px}
+h2{font-size:26px;font-weight:700;margin-top:56px;padding-top:8px}
+h3{font-size:19px;font-weight:700;margin-top:28px}
+p,li{max-width:68ch}
+.lede{font-size:19px;color:var(--muted);margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-family:var(--font-mono);font-size:13px;color:var(--muted)}
+.meta b{color:var(--fg);font-weight:500}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;padding-top:8px;font-size:14px}
+nav.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+nav.toc a{color:var(--muted);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.modtag{display:inline-block;font-family:var(--font-mono);font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.tablewrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.c{text-align:center;font-family:var(--font-mono)}
+.flow{margin-top:14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:16px;overflow-x:auto}
+.flow .cap{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+pre.mermaid{margin:0;background:transparent}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:12px}
+.grid2>div{min-width:0}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:14px 16px}
+.box h4{margin:0 0 6px;font-family:var(--font-display);font-size:15px}
+.box ul{margin:0;padding-left:18px;font-size:15px}
+.note{border-left:3px solid var(--signal);background:var(--signal-soft);padding:10px 14px;margin-top:16px;font-size:15px}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;padding:8px 0 8px 40px;position:relative;border-bottom:1px solid var(--line)}
+.q li::before{content:"Q" counter(q);position:absolute;left:0;font-family:var(--font-mono);font-size:13px;color:var(--signal);top:10px}
+code{font-family:var(--font-mono);font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:3px}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.sign div{border-top:1px solid var(--fg);padding-top:6px;font-size:14px;color:var(--muted);min-height:70px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="doc">
+  <div class="eyebrow">Product Requirements · For business approval</div>
+  <h1>Quality 360: Site Inspection &amp; Knowledge Hub</h1>
+  <p class="lede">One configurable platform where field teams run site checklists, find reference documents, formats and training media, and reach project experts, with role-based approvals controlled by the Department Head.</p>
+  <div class="meta"><span>Version <b>0.1 draft</b></span><span>Date <b>26 Nov 2026</b></span><span>Owner <b>Department Head</b></span><span>Status <b>Awaiting sign-off</b></span></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents"><ol>
+  <li><a href="#goals">1. Goals &amp; scope</a></li>
+  <li><a href="#roles">2. Roles &amp; permissions</a></li>
+  <li><a href="#arch">3. Platform overview</a></li>
+  <li><a href="#m1">4. M1 Site Inspections</a></li>
+  <li><a href="#m2">5. M2 Methodology</a></li>
+  <li><a href="#m3">6. M3 Training Media</a></li>
+  <li><a href="#m4">7. M4 Formats &amp; Templates</a></li>
+  <li><a href="#m5">8. M5 Expert Directory</a></li>
+  <li><a href="#approval">9. Approval engine</a></li>
+  <li><a href="#config">10. Admin configuration</a></li>
+  <li><a href="#nfr">11. Non-functional needs</a></li>
+  <li><a href="#tech">12. Technology</a></li>
+  <li><a href="#plan">13. Delivery plan</a></li>
+  <li><a href="#open">14. Open questions</a></li>
+  <li><a href="#signoff">15. Sign-off</a></li>
+</ol></nav>
+
+<main style="min-width:0">
+
+<h2 id="goals" style="margin-top:0">1. Goals &amp; scope</h2>
+<p><strong>Problem.</strong> Site checks are done on paper or spreadsheets, reference documents and formats are scattered across email and drives, training material is hard to find, and field staff don't know whom to call for project-specific help. The Head has no single view of what was checked, by whom, and whether it was approved.</p>
+<h3>Objectives</h3>
+<ul>
+  <li>Digitise every site visit: assign, inspect, capture evidence, submit, approve.</li>
+  <li>Give the team one place for reference documents, formats and training media.</li>
+  <li>Let a field user reach the right project expert in one tap (call or WhatsApp).</li>
+  <li>Make every module configurable by admins without code changes: forms, categories, roles, approval steps.</li>
+  <li>Give the Head a live dashboard of visits, compliance scores and pending approvals.</li>
+</ul>
+<h3>Success measures (first 6 months)</h3>
+<div class="tablewrap"><table>
+<tr><th>Measure</th><th>Target</th></tr>
+<tr><td>Site visits submitted on platform vs paper</td><td>≥ 90%</td></tr>
+<tr><td>Average approval turnaround</td><td>≤ 48 hours</td></tr>
+<tr><td>Field users active weekly</td><td>≥ 80%</td></tr>
+<tr><td>New checklist created by admin without IT help</td><td>&lt; 30 minutes</td></tr>
+</table></div>
+<h3>Out of scope for version 1</h3>
+<ul><li>Native iOS/Android apps (v1 is a mobile-first web app that can be installed on the phone home screen).</li><li>Integration with ERP / HR systems.</li><li>In-app chat (we hand off to phone or WhatsApp).</li></ul>
+
+<h2 id="roles">2. Roles &amp; permissions</h2>
+<p>Roles are configurable. These five ship by default; admins can add more and adjust permissions per module.</p>
+<div class="tablewrap"><table>
+<tr><th>Role</th><th>Who</th><th>Main responsibilities</th></tr>
+<tr><td><strong>Super Admin (Head)</strong></td><td>Department Head</td><td>Full control, final approver, dashboards, user and role management</td></tr>
+<tr><td><strong>Admin</strong></td><td>Module owners / coordinators</td><td>Build forms, upload content, configure approval flows, manage projects and sites</td></tr>
+<tr><td><strong>Approver</strong></td><td>Supervisors, managers</td><td>Review submissions and content, approve / reject / send back</td></tr>
+<tr><td><strong>Field User</strong></td><td>Inspection team</td><td>Do assigned visits, fill checklists, view documents, training and experts</td></tr>
+<tr><td><strong>Viewer</strong></td><td>Auditors, other departments</td><td>Read-only access to approved content and reports</td></tr>
+</table></div>
+<h3>Default permission matrix</h3>
+<div class="tablewrap"><table>
+<tr><th>Capability</th><th>Head</th><th>Admin</th><th>Approver</th><th>Field</th><th>Viewer</th></tr>
+<tr><td>Build / edit checklist forms</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>Assign site visits</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>Fill &amp; submit checklist</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td></tr>
+<tr><td>Approve submissions</td><td class="c">✓</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>Upload documents / formats / media</td><td class="c">✓</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>Approve content before publishing</td><td class="c">✓</td><td class="c">–</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>View published content &amp; experts</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓</td></tr>
+<tr><td>Manage users, roles, settings</td><td class="c">✓</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td>Dashboards &amp; reports</td><td class="c">✓</td><td class="c">✓</td><td class="c">✓ own team</td><td class="c">own</td><td class="c">✓</td></tr>
+</table></div>
+
+<h2 id="arch">3. Platform overview</h2>
+<p>All five modules sit on shared building blocks: a form builder, a content library, an approval engine and a notification service. That shared base is what makes the platform configurable instead of hard-coded.</p>
+<div class="flow"><div class="cap">Figure 1 · Platform building blocks</div>
+<pre class="mermaid">
+flowchart TB
+  U[Users: Head / Admin / Approver / Field / Viewer] --> APP[Web app · mobile-first, installable]
+  APP --> M1[M1 Site Inspections]
+  APP --> M2[M2 Methodology]
+  APP --> M3[M3 Training Media]
+  APP --> M4[M4 Formats & Templates]
+  APP --> M5[M5 Expert Directory]
+  APP --> DB1[Head Dashboard]
+  subgraph CORE[Shared core services]
+    FB[Form Builder]
+    CL[Content Library: folders, tags, versions]
+    AE[Approval Engine]
+    RB[Roles & Permissions]
+    NT[Notifications: in-app, email, WhatsApp link]
+    AU[Audit Log]
+  end
+  M1 --> FB
+  M1 --> AE
+  M2 --> CL
+  M3 --> CL
+  M4 --> CL
+  CL --> AE
+  M5 --> RB
+  CORE --> STORE[(Database + File storage)]
+</pre></div>
+<h3>Common master data</h3>
+<p><strong>Project → Site → Location</strong> is the backbone. Checklists, documents, formats, training and experts can all be tagged to a project, so a field user at a site sees only what is relevant to that project.</p>
+
+<!-- ============ M1 ============ -->
+<h2 id="m1">4. Site Inspections &amp; Checklists</h2>
+<span class="modtag">Module M1</span>
+<p>Admins design inspection checklists in a drag-and-drop form builder. Visits are assigned to field users, who open the checklist on their phone at the site, fill it in with photos and location, and submit it for approval.</p>
+<h3>Key features</h3>
+<div class="grid2">
+  <div class="box"><h4>Form builder (admin)</h4><ul>
+    <li>Field types: text, number, yes/no, pass/fail/NA, dropdown, multi-select, date/time, photo, video, signature, GPS, file, rating</li>
+    <li>Sections, required fields, help text</li>
+    <li>Conditional logic: show field B if A = "Fail"</li>
+    <li>Scoring and weightage per question</li>
+    <li>Versioning: old submissions keep the version they were filled on</li>
+    <li>Clone template, preview as field user</li></ul></div>
+  <div class="box"><h4>Field execution (team)</h4><ul>
+    <li>"Checklist" tab: today, upcoming, overdue</li>
+    <li>Auto-capture GPS and timestamp at check-in</li>
+    <li>Camera photos with notes per question</li>
+    <li>Save draft, work offline, sync later</li>
+    <li>Raise issue/observation on any failed item</li>
+    <li>Digital signature of site in-charge</li></ul></div>
+  <div class="box"><h4>Scheduling</h4><ul>
+    <li>One-off or recurring visits (daily / weekly / monthly)</li>
+    <li>Assign to person or team</li>
+    <li>Due date with reminders and escalation</li></ul></div>
+  <div class="box"><h4>Outputs</h4><ul>
+    <li>Compliance score per visit and site</li>
+    <li>PDF report of each approved visit</li>
+    <li>Excel export, filters by project / site / user / date</li>
+    <li>Open issues tracker until closed</li></ul></div>
+</div>
+<div class="flow"><div class="cap">Figure 2 · Checklist setup to closed visit</div>
+<pre class="mermaid">
+flowchart LR
+  A[Admin builds checklist in Form Builder] --> B{Checklist needs approval?}
+  B -- Yes --> C[Head approves template] --> D[Template published]
+  B -- No --> D
+  D --> E[Admin / Approver schedules visit: site, user, due date]
+  E --> F[Field user notified]
+  F --> G[Check-in at site: GPS + time]
+  G --> H[Fill checklist: answers, photos, notes]
+  H --> I{All required done?}
+  I -- No --> H
+  I -- Yes --> J[Submit]
+  J --> K[Approval Engine]
+  K -- Approved --> L[Report generated · score saved]
+  K -- Sent back --> H
+  K -- Rejected --> M[Closed as rejected with reason]
+  L --> N{Failed items?}
+  N -- Yes --> O[Issues raised and tracked to closure]
+  N -- No --> P[Visit closed]
+</pre></div>
+<div class="flow"><div class="cap">Figure 3 · Visit status lifecycle</div>
+<pre class="mermaid">
+stateDiagram-v2
+  [*] --> Scheduled
+  Scheduled --> InProgress: Check-in
+  Scheduled --> Overdue: Due date passed
+  Overdue --> InProgress: Check-in
+  InProgress --> Draft: Save
+  Draft --> InProgress: Resume
+  InProgress --> Submitted: Submit
+  Submitted --> UnderReview: Approver opens
+  UnderReview --> SentBack: Needs changes
+  SentBack --> InProgress
+  UnderReview --> Approved
+  UnderReview --> Rejected
+  Approved --> [*]
+  Rejected --> [*]
+</pre></div>
+
+<!-- ============ M2 ============ -->
+<h2 id="m2">5. Methodology</h2>
+<span class="modtag">Module M2</span>
+<p>A searchable library of reference documents (SOPs, standards, manuals, policies, drawings) the team reads on site. Users view; admins upload; approvers publish.</p>
+<div class="grid2">
+  <div class="box"><h4>Admin</h4><ul>
+    <li>Configurable categories and sub-folders</li>
+    <li>Upload PDF, Word, Excel, PPT, images</li>
+    <li>Tags: project, site type, discipline</li>
+    <li>Version history; "current" version shown to users</li>
+    <li>Expiry / review date with reminder</li>
+    <li>Restrict visibility by role or project</li></ul></div>
+  <div class="box"><h4>Field user</h4><ul>
+    <li>Browse by category or project</li>
+    <li>Full-text search and filters</li>
+    <li>View in-app on phone (no download required)</li>
+    <li>Favourites and recently viewed</li>
+    <li>Save for offline</li>
+    <li>"New / updated" badge</li></ul></div>
+</div>
+<div class="flow"><div class="cap">Figure 4 · Document publishing flow (shared by M2, M3, M4)</div>
+<pre class="mermaid">
+flowchart LR
+  A[Admin uploads file + metadata] --> B[Status: Draft]
+  B --> C[Submit for review]
+  C --> D{Approver review}
+  D -- Approve --> E[Published · visible to allowed roles]
+  D -- Send back --> B
+  E --> F[Users notified of new item]
+  E --> G{New version uploaded?}
+  G -- Yes --> B2[New version Draft · old stays live] --> C
+  E --> H{Review / expiry date reached}
+  H --> I[Owner reminded to re-confirm or archive]
+  I --> J[Archived · hidden from users, kept for audit]
+</pre></div>
+
+<!-- ============ M3 ============ -->
+<h2 id="m3">6. Training Media</h2>
+<span class="modtag">Module M3</span>
+<p>Photo galleries and videos used to train the team: how-to clips, good vs bad examples from real sites, safety briefings.</p>
+<div class="grid2">
+  <div class="box"><h4>Content</h4><ul>
+    <li>Albums and playlists by topic</li>
+    <li>Video upload with automatic compression for mobile data</li>
+    <li>Thumbnails, duration, description</li>
+    <li>Link training to a checklist question ("watch how to check this")</li>
+    <li>Same Draft → Review → Publish flow as Figure 4</li></ul></div>
+  <div class="box"><h4>Tracking (optional, phase 2)</h4><ul>
+    <li>Assign mandatory training to roles or users</li>
+    <li>Track "watched" / completion %</li>
+    <li>Short quiz after a video</li>
+    <li>Completion report for the Head</li></ul></div>
+</div>
+<div class="flow"><div class="cap">Figure 5 · Training consumption flow</div>
+<pre class="mermaid">
+flowchart LR
+  A[Admin creates album / playlist] --> B[Upload photos / videos]
+  B --> C[Approval as Figure 4] --> D[Published]
+  D --> E{Mandatory?}
+  E -- Yes --> F[Assigned to role / users · reminder sent]
+  E -- No --> G[Available in library]
+  F --> H[User watches]
+  G --> H
+  H --> I[Progress recorded]
+  I --> J{Quiz attached?}
+  J -- Yes --> K[Quiz · pass / retry] --> L[Completion on dashboard]
+  J -- No --> L
+</pre></div>
+
+<!-- ============ M4 ============ -->
+<h2 id="m4">7. Formats &amp; Templates</h2>
+<span class="modtag">Module M4</span>
+<p>Blank, standard formats the team uses (letters, reports, permits, measurement sheets). <strong>Works exactly like the Methodology (M2)</strong>: same upload, categories, tags, versions, search, visibility and Draft → Review → Publish flow (Figure 4). It is a separate menu with its own categories so formats don't mix with reference documents.</p>
+<div class="grid2">
+  <div class="box"><h4>Same as M2</h4><ul>
+    <li>Configurable categories and folders (separate from M2)</li>
+    <li>Upload, version history, approval before publishing</li>
+    <li>Search, filters, favourites, offline save</li>
+    <li>Visibility by role or project</li></ul></div>
+  <div class="box"><h4>How it's built</h4><ul>
+    <li>One Document engine powers both M2 and M4</li>
+    <li>Admin can create further document modules the same way (e.g. "Drawings") without new development</li></ul></div>
+</div>
+
+<!-- ============ M5 ============ -->
+<h2 id="m5">8. Expert Directory</h2>
+<span class="modtag">Module M5</span>
+<p>Project-wise list of experts the field team can contact. A user picks a project, sees its experts by area, and taps <strong>Call</strong> or <strong>WhatsApp</strong>.</p>
+<div class="grid2">
+  <div class="box"><h4>Expert profile</h4><ul>
+    <li>Name, photo, designation, organisation (internal / vendor / consultant)</li>
+    <li>Expertise area (electrical, civil, safety…), configurable list</li>
+    <li>Projects mapped (one expert, many projects)</li>
+    <li>Mobile, WhatsApp number, email</li>
+    <li>Availability hours, language</li>
+    <li>Active / inactive</li></ul></div>
+  <div class="box"><h4>Field user</h4><ul>
+    <li>Filter by project and expertise</li>
+    <li>Search by name or skill</li>
+    <li>One-tap Call (phone dialer) and WhatsApp (opens chat with pre-filled message: project, site, user name)</li>
+    <li>"Contact expert" button inside a checklist on a failed item</li>
+    <li>Contact log for reporting (who contacted whom, when)</li></ul></div>
+</div>
+<div class="flow"><div class="cap">Figure 7 · Finding and contacting an expert</div>
+<pre class="mermaid">
+flowchart LR
+  A[Admin adds expert + maps to projects] --> B[Approver verifies details] --> C[Expert listed]
+  U[Field user] --> D[Open Expert Directory or tap Contact on checklist item]
+  D --> E[Select project / filter expertise]
+  E --> F[View expert card]
+  F --> G{Contact method}
+  G -- Call --> H[Phone dialer opens]
+  G -- WhatsApp --> I[WhatsApp opens with pre-filled context]
+  H --> J[Contact logged]
+  I --> J
+</pre></div>
+<div class="note"><strong>Privacy:</strong> expert phone numbers are visible only to logged-in users with access to that project. External experts should consent to being listed.</div>
+
+<!-- ============ Approval ============ -->
+<h2 id="approval">9. Approval engine</h2>
+<p>One engine serves every module. Admins define an approval flow once and attach it to a checklist, a content category, or an expert list.</p>
+<div class="grid2">
+  <div class="box"><h4>Configurable per flow</h4><ul>
+    <li>Number of levels (1 to N), sequential</li>
+    <li>Approver at each level: specific person, role, or "reporting manager"</li>
+    <li>Conditions: e.g. score &lt; 70% adds Head as extra level</li>
+    <li>Time limit per level (SLA) and auto-escalation</li>
+    <li>Delegation when approver is on leave</li></ul></div>
+  <div class="box"><h4>Approver actions</h4><ul>
+    <li>Approve (with optional comment)</li>
+    <li>Send back for changes (comment required)</li>
+    <li>Reject (reason required)</li>
+    <li>Bulk approve from inbox</li>
+    <li>Full history and audit trail on every item</li></ul></div>
+</div>
+<div class="flow"><div class="cap">Figure 8 · Multi-level approval with escalation</div>
+<pre class="mermaid">
+flowchart TB
+  S[Item submitted] --> R{Rule check: which flow applies?}
+  R --> L1[Level 1: Supervisor]
+  L1 -- Approve --> C1{More levels?}
+  L1 -- Send back --> SB[Back to submitter with comments]
+  L1 -- Reject --> RJ[Rejected · submitter notified]
+  L1 -. SLA breached .-> ESC[Escalate to next level / Head]
+  C1 -- Yes --> L2[Level 2: Manager]
+  C1 -- No --> AP[Approved · published / closed]
+  L2 -- Approve --> C2{Condition e.g. low score?}
+  C2 -- Yes --> L3[Level 3: Head]
+  C2 -- No --> AP
+  L3 -- Approve --> AP
+  L2 -- Send back --> SB
+  L3 -- Reject --> RJ
+  SB --> S
+</pre></div>
+
+<!-- ============ Config ============ -->
+<h2 id="config">10. Admin configuration</h2>
+<p>Everything below is managed from screens, not code. This is what "dynamic platform" means in practice.</p>
+<div class="tablewrap"><table>
+<tr><th>Area</th><th>What admins can configure</th></tr>
+<tr><td>Masters</td><td>Projects, sites, locations, departments, teams, expertise areas, document categories</td></tr>
+<tr><td>Users &amp; roles</td><td>Create users, assign roles and projects, create custom roles, set permissions per module</td></tr>
+<tr><td>Forms</td><td>Checklists via Form Builder, scoring, conditional logic, versions</td></tr>
+<tr><td>Approval flows</td><td>Levels, approvers, conditions, SLAs, escalation, delegation</td></tr>
+<tr><td>Modules</td><td>Turn modules on/off, rename menu labels, set module icons and order</td></tr>
+<tr><td>Notifications</td><td>Which events notify whom, via in-app / email / SMS; reminder timings</td></tr>
+<tr><td>Branding</td><td>Logo, colours, organisation name</td></tr>
+</table></div>
+<h3>Head dashboard</h3>
+<ul>
+  <li>Visits: scheduled vs done vs overdue, by project and user</li>
+  <li>Average compliance score trend; worst sites; open issues</li>
+  <li>Approvals pending, average turnaround, SLA breaches</li>
+  <li>Content: new uploads, expiring documents, training completion</li>
+  <li>Expert contacts by project</li>
+</ul>
+
+<!-- ============ NFR ============ -->
+<h2 id="nfr">11. Non-functional needs</h2>
+<div class="tablewrap"><table>
+<tr><th>Area</th><th>Requirement</th></tr>
+<tr><td>Devices</td><td>Mobile-first for field users (Android/iPhone browsers); full desktop for admins and Head</td></tr>
+<tr><td>Offline</td><td>Checklists and saved documents usable without network; auto-sync when online</td></tr>
+<tr><td>Security</td><td>Login with password + OTP option; role-based access; encrypted storage; session timeout</td></tr>
+<tr><td>Audit</td><td>Every create, edit, approve, download and contact action logged with user and time</td></tr>
+<tr><td>Performance</td><td>Pages load in under 3 seconds on 4G; video streams adapt to network</td></tr>
+<tr><td>Scale (v1)</td><td>Up to 500 users, 50 projects, 10,000 visits per year, 500 GB media</td></tr>
+<tr><td>Language</td><td>English first; Hindi / regional language ready (to confirm)</td></tr>
+<tr><td>Backup</td><td>Daily backup, 30-day retention</td></tr>
+</table></div>
+
+<!-- ============ Tech ============ -->
+<h2 id="tech">12. Proposed technology</h2>
+<div class="tablewrap"><table>
+<tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Frontend</td><td>React + TypeScript, Vite, Tailwind CSS, shadcn/ui</td><td>Fast to build, large talent pool, good component library</td></tr>
+<tr><td>Mobile</td><td>Progressive Web App (installable, offline)</td><td>One codebase for phone and desktop; no app store needed</td></tr>
+<tr><td>Forms</td><td>JSON-schema form definitions rendered at runtime</td><td>Enables the drag-and-drop builder and versioning</td></tr>
+<tr><td>Backend</td><td>Node.js (NestJS) REST API</td><td>Same language as frontend; structured modules</td></tr>
+<tr><td>Database</td><td>PostgreSQL</td><td>Reliable, handles JSON form data well</td></tr>
+<tr><td>Files &amp; video</td><td>S3-compatible object storage + CDN</td><td>Cheap, scalable storage for photos, videos, documents</td></tr>
+<tr><td>Hosting</td><td>Cloud (AWS / Azure, per company policy)</td><td>To confirm with IT</td></tr>
+</table></div>
+<p>Code folder created at <code>field-ops-platform/</code> with <code>frontend/</code>, <code>backend/</code> and <code>docs/</code>.</p>
+
+<!-- ============ Plan ============ -->
+<h2 id="plan">13. Delivery plan</h2>
+<p>As requested, the frontend comes first with sample data so the business can click through every module before backend work starts.</p>
+<div class="tablewrap"><table>
+<tr><th>Phase</th><th>Scope</th><th>Duration</th><th>Output</th></tr>
+<tr><td><strong>0 · Approval</strong></td><td>This document, open questions answered</td><td>1 week</td><td>Signed-off scope</td></tr>
+<tr><td><strong>1 · Design</strong></td><td>Wireframes and visual design for all screens, mobile and desktop</td><td>2 weeks</td><td>Clickable design for review</td></tr>
+<tr><td><strong>2 · Frontend</strong></td><td>All modules, Form Builder, approval inbox, dashboards, using sample data</td><td>5–6 weeks</td><td>Working demo for UAT walkthrough</td></tr>
+<tr><td><strong>3 · Backend</strong></td><td>API, database, file storage, login, approval engine, notifications</td><td>5–6 weeks</td><td>Connected application</td></tr>
+<tr><td><strong>4 · Testing &amp; pilot</strong></td><td>UAT with 1–2 projects, fixes, offline testing on site</td><td>3 weeks</td><td>Pilot sign-off</td></tr>
+<tr><td><strong>5 · Rollout</strong></td><td>Data migration, user training, go-live for all projects</td><td>2 weeks</td><td>Live platform</td></tr>
+</table></div>
+<p>Indicative total: about <strong>18–20 weeks</strong> from sign-off. Phase 2 items (training quizzes, format-to-digital-form, native app) follow after go-live.</p>
+<div class="flow"><div class="cap">Figure 9 · Timeline</div>
+<pre class="mermaid">
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  section Approval
+  Business sign-off      :a1, 2026-12-01, 7d
+  section Design
+  Wireframes & UI        :a2, after a1, 14d
+  section Build
+  Frontend (sample data) :a3, after a2, 42d
+  Backend & integration  :a4, after a2, 42d
+  section Launch
+  UAT & pilot            :a5, after a4, 21d
+  Rollout & training     :a6, after a5, 14d
+</pre></div>
+<div class="note">Frontend and backend can run in parallel if two developers are available, which is what the timeline above assumes. With one developer, add about 5 weeks.</div>
+
+<!-- ============ Open questions ============ -->
+<h2 id="open">14. Open questions for business</h2>
+<ol class="q">
+  <li>How many field users, approvers and projects at launch?</li>
+  <li>How many approval levels for site checklists today? Does it differ by project or checklist type?</li>
+  <li>Do checklist templates themselves need Head approval before use?</li>
+  <li>Is offline use at sites required (poor network)?</li>
+  <li>Login method: company email / Microsoft login, or mobile number + OTP?</li>
+  <li>Are experts internal staff only, or also vendors/consultants? Have they agreed to share numbers?</li>
+  <li>Should training be mandatory and tracked, or library-only for v1?</li>
+  <li>Languages needed besides English?</li>
+  <li>Hosting: company cloud account, on-premise, or vendor-managed?</li>
+  <li>Existing checklists and documents to migrate: roughly how many?</li>
+  <li>Report formats the Head needs (PDF layout, Excel columns)?</li>
+</ol>
+
+<h2 id="signoff">15. Sign-off</h2>
+<p>Approval of this document confirms scope for Phases 1–2. Changes after sign-off go through a change request.</p>
+<div class="sign">
+  <div>Department Head<br>Name / Date</div>
+  <div>Business Owner<br>Name / Date</div>
+  <div>IT / Security<br>Name / Date</div>
+</div>
+</main>
+</div>

@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --font-display: "Cormorant Garamond", "Times New Roman", Georgia, serif;
+  /* Brand: champagne gold on deep navy (Lodha-style; adjust to official values if needed) */
+  --color-brand-50: #fbf7ef;
+  --color-brand-100: #f4ead6;
+  --color-brand-200: #e8d3ab;
+  --color-brand-300: #d9b97e;
+  --color-brand-400: #c49b5c;
+  --color-brand-500: #a98144;
+  --color-brand-600: #8a6733;
+  --color-brand-700: #6f522a;
+  --color-brand-800: #574125;
+  --color-brand-900: #463520;
+  --color-navy-700: #1c2a44;
+  --color-navy-800: #121c30;
+  --color-navy-900: #0a0f1a;
+}
+
+:root {
+  --bg: #eef0f4;
+  --fg: #0f1729;
+  --muted: #5a6478;
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-edge: rgba(15, 26, 42, 0.08);
+  --shadow: 0 10px 40px -12px rgba(30, 50, 90, 0.25);
+  --blob-1: #e8d3ab;
+  --blob-2: #c3cede;
+  --blob-3: #d9b97e;
+  --blob-4: #a9b8cf;
+  color-scheme: light;
+}
+.dark {
+  --bg: #080c16;
+  --fg: #e8ebf2;
+  --muted: #8f99ad;
+  --glass: rgba(22, 30, 48, 0.5);
+  --glass-strong: rgba(22, 30, 48, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-edge: rgba(255, 255, 255, 0.06);
+  --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+  --blob-1: #574125;
+  --blob-2: #1c2a44;
+  --blob-3: #6f522a;
+  --blob-4: #23324f;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+:root { --rail: 17.5rem; }
+body {
+  /* Explicit base size so hosted pages with a smaller default render the same as local. */
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+}
+.text-muted { color: var(--muted); }
+.border-edge { border-color: var(--glass-edge); }
+
+/* Ambient background blobs */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute; border-radius: 9999px; filter: blur(90px); opacity: .55;
+  animation: drift 28s ease-in-out infinite alternate;
+}
+.dark .aurora span { opacity: .45; }
+.aurora span:nth-child(1) { width: 46vw; height: 46vw; left: -10vw; top: -12vw; background: var(--blob-1); }
+.aurora span:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; top: 10vh; background: var(--blob-2); animation-delay: -8s; }
+.aurora span:nth-child(3) { width: 40vw; height: 40vw; left: 25vw; bottom: -18vw; background: var(--blob-3); animation-delay: -14s; }
+.aurora span:nth-child(4) { width: 22vw; height: 22vw; right: 18vw; bottom: 8vh; background: var(--blob-4); opacity: .3; animation-delay: -20s; }
+.grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4vw, 3vh) scale(1.08); }
+  100% { transform: translate(-3vw, -2vh) scale(.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora span { animation: none; }
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* Grid items default to min-width:auto, which lets long text push a column past the screen on phones. */
+.grid > * { min-width: 0; }
+
+.scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: var(--glass-edge); border-radius: 8px; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 8px; }
