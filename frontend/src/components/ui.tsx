@@ -28,7 +28,7 @@ type BtnVariant = 'primary' | 'ghost' | 'soft' | 'danger' | 'success'
 export const Button = ({ variant = 'primary', size = 'md', className, icon, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: 'sm' | 'md' | 'lg'; icon?: ReactNode }) => (
   <button
     className={cn(
-      'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
+      'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50 cursor-pointer',
       size === 'sm' && 'h-8 px-3 text-xs',
       size === 'md' && 'h-10 px-4 text-sm',
       size === 'lg' && 'h-12 px-5 text-base',
@@ -54,13 +54,14 @@ export const IconButton = ({ className, label, children, ...rest }: ButtonHTMLAt
 
 /* ---------- Form controls ---------- */
 
+// 16px text on phones stops iOS Safari zooming in when a field is focused; 14px from sm up.
 const fieldBase =
-  'w-full rounded-xl border border-edge bg-white/60 px-3.5 text-sm outline-none transition placeholder:text-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 dark:bg-white/5'
+  'w-full rounded-xl border border-edge bg-white/60 px-3.5 text-base sm:text-sm outline-none transition placeholder:text-muted focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15 dark:bg-white/5'
 
-export const Input = ({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) => <input className={cn(fieldBase, 'h-10', className)} {...rest} />
+export const Input = ({ className, ...rest }: InputHTMLAttributes<HTMLInputElement>) => <input className={cn(fieldBase, 'h-11 sm:h-10', className)} {...rest} />
 export const Textarea = ({ className, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea className={cn(fieldBase, 'min-h-[88px] py-2.5', className)} {...rest} />
 export const Select = ({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) => (
-  <select className={cn(fieldBase, 'h-10 pr-8', className)} {...rest}>
+  <select className={cn(fieldBase, 'h-11 pr-8 sm:h-10', className)} {...rest}>
     {children}
   </select>
 )

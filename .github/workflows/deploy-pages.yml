@@ -30,7 +30,10 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      # Hash routing on Pages so refresh/back/links to a page work (overrides VITE_ROUTER from .env.share)
       - run: npm run build:share
+        env:
+          VITE_ROUTER: hash
       # Pages serves index.html; share.html is only for the claude.ai share page.
       - run: rm -f dist-share/share.html
       - uses: actions/upload-pages-artifact@v3

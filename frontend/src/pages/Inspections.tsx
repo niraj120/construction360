@@ -84,10 +84,16 @@ export default function Inspections() {
                         <span>{p?.code}</span>
                         <span className={isOverdue(v) ? 'font-semibold text-rose-500' : ''}>Due {fmtDateTime(v.dueDate)}</span>
                       </div>
+                      {/* Phones: status sits under the details so the title gets the full width */}
+                      <div className="mt-2 flex items-center gap-2 sm:hidden">
+                        <StatusPill status={effectiveStatus(v)} />
+                        {v.score !== undefined && <span className="text-xs font-semibold text-muted tabular">Score {v.score}%</span>}
+                        {me.role !== 'field' && u && <span className="truncate text-xs text-muted">· {u.name}</span>}
+                      </div>
                     </div>
                     {me.role !== 'field' && u && <div className="hidden items-center gap-2 md:flex"><Avatar name={u.name} size={28} /><span className="text-sm">{u.name}</span></div>}
                     <div className="hidden w-12 sm:block"><ScoreRing value={v.score} size={38} /></div>
-                    <StatusPill status={effectiveStatus(v)} />
+                    <span className="hidden sm:inline-flex"><StatusPill status={effectiveStatus(v)} /></span>
                     <ChevronRight size={16} className="text-muted transition group-hover:translate-x-0.5" />
                   </Link>
                 </li>

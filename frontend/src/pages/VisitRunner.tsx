@@ -72,7 +72,7 @@ export default function VisitRunner() {
   const lastSendBack = [...v.history].reverse().find((h) => h.action === 'sent_back')
 
   return (
-    <div className="pb-24">
+    <div className="pb-40 sm:pb-24">
       <button onClick={() => nav(-1)} className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-muted hover:text-[var(--fg)] cursor-pointer"><ArrowLeft size={16} />Back</button>
 
       <Glass strong className="relative mb-5 overflow-hidden p-5 sm:p-6">
@@ -193,21 +193,21 @@ export default function VisitRunner() {
       </div>
 
       {(editable || canDecide) && (
-        <div className="fixed inset-x-3 bottom-3 z-30 lg:bottom-4 lg:left-[calc(var(--rail)+0.75rem)] lg:right-6">
+        <div className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-30 lg:bottom-4 lg:left-[calc(var(--rail)+0.75rem)] lg:right-6">
           <Glass strong className="mx-auto flex max-w-[1100px] flex-wrap items-center gap-2 p-3">
             {editable && (
               <>
                 <div className="hidden flex-1 text-sm text-muted sm:block">Changes save automatically · {pct}% complete</div>
-                <Button variant="soft" onClick={() => toast.success('Draft saved')}>Save draft</Button>
-                <Button onClick={submit} icon={<Send size={16} />}>Submit for approval</Button>
+                <Button variant="soft" className="flex-1 sm:flex-none" onClick={() => toast.success('Draft saved')}>Save draft</Button>
+                <Button className="flex-[2] sm:flex-none" onClick={submit} icon={<Send size={16} />}>Submit<span className="hidden sm:inline">&nbsp;for approval</span></Button>
               </>
             )}
             {canDecide && (
               <>
-                <input id="decision-comment" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Comment (required to send back or reject)" className="h-10 min-w-0 flex-1 rounded-xl border border-edge bg-white/60 px-3 text-sm outline-none focus:border-brand-400 dark:bg-white/5" />
-                <Button variant="soft" icon={<CornerUpLeft size={16} />} onClick={() => decide('sent_back')}>Send back</Button>
-                <Button variant="danger" icon={<XCircle size={16} />} onClick={() => decide('rejected')}>Reject</Button>
-                <Button variant="success" icon={<BadgeCheck size={16} />} onClick={() => decide('approved')}>Approve</Button>
+                <input id="decision-comment" value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Comment (required to send back or reject)" className="h-11 min-w-0 basis-full rounded-xl border border-edge bg-white/60 px-3 text-base outline-none focus:border-brand-400 sm:h-10 sm:flex-1 sm:basis-auto sm:text-sm dark:bg-white/5" />
+                <Button variant="soft" className="flex-1 px-2 sm:flex-none sm:px-4" icon={<CornerUpLeft size={16} />} onClick={() => decide('sent_back')}>Send back</Button>
+                <Button variant="danger" className="flex-1 px-2 sm:flex-none sm:px-4" icon={<XCircle size={16} />} onClick={() => decide('rejected')}>Reject</Button>
+                <Button variant="success" className="flex-1 px-2 sm:flex-none sm:px-4" icon={<BadgeCheck size={16} />} onClick={() => decide('approved')}>Approve</Button>
               </>
             )}
           </Glass>

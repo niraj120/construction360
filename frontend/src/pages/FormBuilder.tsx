@@ -8,7 +8,8 @@ import {
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { FieldRenderer, isVisible } from '@/components/FieldRenderer'
-import { Badge, Button, EmptyState, Glass, IconButton, Input, Label, Select, Tabs, Textarea, Toggle } from '@/components/ui'
+import { Badge, Button, EmptyState, Glass, IconButton, Input, Label, Modal, Select, Tabs, Textarea, Toggle } from '@/components/ui'
+import { useMedia } from '@/lib/useMedia'
 import { toast } from '@/components/Toast'
 import { useStore } from '@/lib/store'
 import type { FieldType, FormField, FormTemplate } from '@/lib/types'
@@ -41,6 +42,8 @@ export default function FormBuilder() {
   const [mode, setMode] = useState<'build' | 'preview'>('build')
   const [previewAnswers, setPreviewAnswers] = useState<Record<string, unknown>>({})
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
+  const isDesktop = useMedia('(min-width: 1024px)')
+  const [sheetOpen, setSheetOpen] = useState(false)
 
   if (!t) return <EmptyState icon={<ListChecks />} title="Checklist not found" action={<Link to="/forms"><Button variant="soft">Back</Button></Link>} />
 
@@ -58,6 +61,7 @@ export default function FormBuilder() {
     next.splice(idx, 0, f)
     setFields(next)
     setSelected(f.id)
+    setSheetOpen(true)
   }
 
   const onDragEnd = (e: DragEndEvent) => {
@@ -75,6 +79,8 @@ export default function FormBuilder() {
     toast.success('Published · new visits will use this version')
     nav('/forms')
   }
+
+  const fieldSettings = sel ? <FieldSettings t={t} sel={sel} updateField={updateField} /> : null
 
   return (
     <div>
@@ -115,10 +121,11 @@ export default function FormBuilder() {
       ) : (
         <div className="grid gap-4 lg:grid-cols-[220px_minmax(0,1fr)_300px]">
           <Glass className="h-fit p-3 lg:sticky lg:top-24">
-            <div className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Add field</div>
-            <div className="grid grid-cols-2 gap-1.5 lg:grid-cols-1">
+            <div className="px-2 pb-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Add field<span className="lg:hidden"> · swipe for more</span></div>
+            {/* Phones/tablets: one swipeable row; desktop: vertical list */}
+            <div className="flex gap-1.5 overflow-x-auto pb-1 scrollbar-thin lg:grid lg:grid-cols-1 lg:overflow-visible lg:pb-0">
               {palette.map((p) => (
-                <button key={p.type} onClick={() => add(p.type)} className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition hover:bg-brand-500/10 cursor-pointer">
+                <button key={p.type} onClick={() => add(p.type)} className="flex shrink-0 items-center gap-2.5 rounded-xl px-2.5 py-2 text-left ring-1 ring-black/5 transition hover:bg-brand-500/10 cursor-pointer lg:ring-0 dark:ring-white/10">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/70 text-brand-600 ring-1 ring-black/5 dark:bg-white/10 dark:text-brand-300"><p.icon size={15} /></span>
                   <span className="min-w-0"><span className="block text-sm font-semibold">{p.label}</span><span className="block truncate text-[11px] text-muted">{p.hint}</span></span>
                 </button>
@@ -131,18 +138,32 @@ export default function FormBuilder() {
               <SortableContext items={t.fields.map((f) => f.id)} strategy={verticalListSortingStrategy}>
                 <div className="space-y-2">
                   {t.fields.map((f, i) => (
-                    <SortableRow key={f.id} field={f} index={i} active={f.id === selected} onSelect={() => setSelected(f.id)}
+                    <SortableRow key={f.id} field={f} index={i} active={f.id === selected} onSelect={() => { setSelected(f.id); setSheetOpen(true) }}
                       onDuplicate={() => { const c = { ...f, id: uid('q'), label: `${f.label} (copy)` }; const n = [...t.fields]; n.splice(i + 1, 0, c); setFields(n); setSelected(c.id) }}
                       onDelete={() => { setFields(t.fields.filter((x) => x.id !== f.id)); setSelected(undefined) }} />
                   ))}
                 </div>
               </SortableContext>
             </DndContext>
-            {t.fields.length === 0 && <Glass><EmptyState icon={<ListChecks size={22} />} title="Empty checklist" body="Add fields from the panel on the left." /></Glass>}
+            {t.fields.length === 0 && <Glass><EmptyState icon={<ListChecks size={22} />} title="Empty checklist" body="Add fields from the field list." /></Glass>}
           </div>
 
-          <Glass className="h-fit p-5 lg:sticky lg:top-24">
-            {!sel ? <div className="py-10 text-center text-sm text-muted">Select a field to edit its settings.</div> : (
+          {isDesktop && <Glass className="h-fit p-5 lg:sticky lg:top-24">{fieldSettings ?? <div className="py-10 text-center text-sm text-muted">Select a field to edit its settings.</div>}</Glass>}
+        </div>
+      )}
+
+      {/* Phones/tablets: field settings open in a bottom sheet when a field is tapped */}
+      {!isDesktop && (
+        <Modal open={sheetOpen && !!sel} onClose={() => setSheetOpen(false)} title={sel ? `Edit ${labelFor(sel.type).toLowerCase()}` : 'Edit field'} footer={<Button onClick={() => setSheetOpen(false)}>Done</Button>}>
+          {fieldSettings}
+        </Modal>
+      )}
+    </div>
+  )
+}
+
+function FieldSettings({ t, sel, updateField }: { t: FormTemplate; sel: FormField; updateField: (fid: string, patch: Partial<FormField>) => void }) {
+  return (
               <div className="space-y-4">
                 <div className="flex items-center gap-2"><Badge tone="brand">{labelFor(sel.type)}</Badge><span className="font-mono text-[10px] text-muted">{sel.id}</span></div>
                 <div><Label htmlFor="p-label">{sel.type === 'section' ? 'Section title' : 'Question'}</Label><Textarea id="p-label" className="min-h-[60px]" value={sel.label} onChange={(e) => updateField(sel.id, { label: e.target.value })} /></div>
@@ -179,11 +200,6 @@ export default function FormBuilder() {
                   {sel.type === 'section' ? <div className="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-300">{sel.label}</div> : <FieldRenderer field={sel} value={undefined} onChange={() => {}} disabled={sel.type === 'signature'} />}
                 </div>
               </div>
-            )}
-          </Glass>
-        </div>
-      )}
-    </div>
   )
 }
 
@@ -213,7 +229,8 @@ function SortableRow({ field: f, index, active, onSelect, onDuplicate, onDelete 
             </div>
           )}
         </div>
-        <div className="flex opacity-0 transition group-hover:opacity-100 focus-within:opacity-100">
+        {/* Always visible on touch screens; reveal on hover on desktop */}
+        <div className="flex transition lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
           <IconButton label="Duplicate field" onClick={(e) => { e.stopPropagation(); onDuplicate() }}><Copy size={14} /></IconButton>
           <IconButton label="Delete field" onClick={(e) => { e.stopPropagation(); onDelete() }}><Trash2 size={14} /></IconButton>
         </div>

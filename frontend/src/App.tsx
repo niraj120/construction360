@@ -1,9 +1,9 @@
 import { ShieldOff } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { BrowserRouter, Link, MemoryRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, HashRouter, Link, MemoryRouter, Route, Routes } from 'react-router-dom'
 
-// The shareable build runs inside a hosted page that can't use URL paths, so it routes in memory.
-const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : BrowserRouter
+// memory: claude.ai share page (can't use URL paths) · hash: GitHub Pages (static host, #/page URLs survive refresh)
+const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
 import { Layout } from '@/components/Layout'
 import { Toaster } from '@/components/Toast'
 import { Button, EmptyState, Glass } from '@/components/ui'

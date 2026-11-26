@@ -69,7 +69,7 @@ const Sidebar = ({ onNavigate, collapsed = false, onExpand }: { onNavigate?: () 
           <div className={cn('font-[family-name:var(--font-display)] font-bold uppercase text-brand-700 dark:text-brand-300', brand.company.length > 6 ? 'text-[19px] tracking-[0.12em]' : 'text-[24px] tracking-[0.26em]')}>{brand.company}</div>
           <div className="mt-1 flex items-center gap-1.5">
             <span className="h-px w-4 bg-brand-500/70" />
-            <span className="text-[12px] font-bold tracking-[0.06em]">{brand.product}</span>
+            <span className="truncate whitespace-nowrap text-[12px] font-bold tracking-[0.04em]">{brand.product}</span>
           </div>
         </div>}
       </div>
@@ -143,7 +143,7 @@ const RoleCard = ({ collapsed, onExpand }: { collapsed?: boolean; onExpand?: () 
           id="role-switch"
           value={me.role}
           onChange={(e) => { switchRole(e.target.value as RoleId); nav('/'); toast.info(`Viewing as ${roles.find((r) => r.id === e.target.value)?.name}`) }}
-          className="h-8 min-w-0 flex-1 rounded-lg border border-edge bg-white/60 px-2 text-xs font-semibold dark:bg-white/5"
+          className="h-10 min-w-0 flex-1 rounded-lg border border-edge bg-white/60 px-2 text-base font-semibold sm:h-8 sm:text-xs dark:bg-white/5"
         >
           {roles.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
         </select>

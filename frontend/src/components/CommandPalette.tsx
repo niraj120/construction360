@@ -63,7 +63,7 @@ export const CommandPalette = ({ open, onClose }: { open: boolean; onClose: () =
                   if (e.key === 'Escape') onClose()
                 }}
                 placeholder="Search pages, visits, SOPs, formats, experts…"
-                className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
+                className="h-14 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted"
               />
               <kbd className="rounded-md border border-edge px-1.5 font-mono text-[10px] text-muted">Esc</kbd>
             </div>

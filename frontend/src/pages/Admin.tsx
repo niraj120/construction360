@@ -4,7 +4,7 @@ import { Avatar, Badge, Button, Glass, IconButton, Input, Label, Modal, PageHead
 import { toast } from '@/components/Toast'
 import { useStore } from '@/lib/store'
 import type { ApprovalFlow, DocModule, Permission, RoleId, User } from '@/lib/types'
-import { uid } from '@/lib/utils'
+import { cn, uid } from '@/lib/utils'
 
 type Tab = 'users' | 'roles' | 'flows' | 'modules' | 'masters'
 
@@ -46,7 +46,28 @@ function Users() {
   return (
     <>
       <div className="mb-3 flex justify-end"><Button icon={<UserPlus size={16} />} onClick={() => setEdit({ id: uid('u'), name: '', email: '', phone: '', role: 'field', title: '', projectIds: [], active: true })}>Add user</Button></div>
-      <Glass className="overflow-x-auto">
+      {/* Phones: one card per user */}
+      <div className="space-y-3 sm:hidden">
+        {users.map((u) => (
+          <Glass key={u.id} className="p-4">
+            <div className="flex items-start gap-3">
+              <Avatar name={u.name} size={40} />
+              <div className="min-w-0 flex-1">
+                <div className="font-semibold">{u.name}</div>
+                <div className="truncate text-xs text-muted">{u.title}</div>
+                <div className="truncate text-xs text-muted">{u.email}</div>
+              </div>
+              <Toggle label={`${u.name} active`} checked={u.active} onChange={(v) => saveUser({ ...u, active: v })} />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Badge tone={u.role === 'head' ? 'violet' : u.role === 'approver' ? 'amber' : u.role === 'admin' ? 'blue' : 'brand'}>{roles.find((r) => r.id === u.role)?.name}</Badge>
+              {u.projectIds.map((p) => <span key={p} className="font-mono text-[11px] text-muted">{projects.find((x) => x.id === p)?.code}</span>)}
+              <Button size="sm" variant="soft" className="ml-auto" onClick={() => setEdit(u)}>Edit</Button>
+            </div>
+          </Glass>
+        ))}
+      </div>
+      <Glass className="hidden overflow-x-auto sm:block">
         <table className="w-full min-w-[720px] text-sm">
           <thead><tr className="text-left text-[11px] uppercase tracking-wider text-muted">{['User', 'Role', 'Projects', 'Active', ''].map((h) => <th key={h} className="px-4 py-3 font-semibold">{h}</th>)}</tr></thead>
           <tbody className="divide-y divide-[var(--glass-edge)]">
@@ -83,8 +104,34 @@ function Users() {
 
 function Roles() {
   const { roles, togglePermission } = useStore()
+  const [mobileRole, setMobileRole] = useState<RoleId>('field')
+  const toggle = (r: RoleId, p: Permission) => {
+    if (r === 'head' && p === 'admin.manage') return toast.error('The Head must keep settings access.')
+    togglePermission(r, p)
+  }
+  const active = roles.find((r) => r.id === mobileRole)!
   return (
-    <Glass className="overflow-x-auto">
+    <>
+    {/* Phones: pick a role, then switch its permissions on/off */}
+    <div className="sm:hidden">
+      <div className="mb-3 flex gap-2 overflow-x-auto pb-1 scrollbar-thin">
+        {roles.map((r) => (
+          <button key={r.id} onClick={() => setMobileRole(r.id)} className={cn('shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition cursor-pointer', mobileRole === r.id ? 'bg-gradient-to-b from-brand-400 to-brand-600 text-white shadow' : 'glass text-muted')}>
+            {r.name}
+          </button>
+        ))}
+      </div>
+      <Glass className="divide-y divide-[var(--glass-edge)]">
+        <div className="px-4 py-3 text-xs text-muted">{active.description} · {active.permissions.length} of {Object.keys(permLabels).length} permissions</div>
+        {(Object.keys(permLabels) as Permission[]).map((p) => (
+          <div key={p} className="flex items-center justify-between gap-4 px-4 py-3">
+            <div className="min-w-0"><div className="text-sm font-semibold">{permLabels[p]}</div><div className="font-mono text-[10px] text-muted">{p}</div></div>
+            <Toggle label={`${active.name}: ${permLabels[p]}`} checked={active.permissions.includes(p)} onChange={() => toggle(active.id, p)} />
+          </div>
+        ))}
+      </Glass>
+    </div>
+    <Glass className="hidden overflow-x-auto sm:block">
       <table className="w-full min-w-[720px] text-sm">
         <thead>
           <tr><th className="px-4 py-3 text-left text-[11px] uppercase tracking-wider text-muted">Capability</th>{roles.map((r) => <th key={r.id} className="px-3 py-3 text-center"><div className="text-sm font-bold">{r.name}</div><div className="text-[10px] font-normal text-muted">{r.permissions.length} permissions</div></th>)}</tr>
@@ -95,7 +142,7 @@ function Roles() {
               <td className="px-4 py-3"><div className="font-semibold">{permLabels[p]}</div><div className="font-mono text-[10px] text-muted">{p}</div></td>
               {roles.map((r) => (
                 <td key={r.id} className="px-3 py-3 text-center">
-                  <div className="inline-flex"><Toggle label={`${r.name}: ${permLabels[p]}`} checked={r.permissions.includes(p)} onChange={() => { if (r.id === 'head' && p === 'admin.manage') return toast.error('The Head must keep settings access.'); togglePermission(r.id, p) }} /></div>
+                  <div className="inline-flex"><Toggle label={`${r.name}: ${permLabels[p]}`} checked={r.permissions.includes(p)} onChange={() => toggle(r.id, p)} /></div>
                 </td>
               ))}
             </tr>
@@ -103,6 +150,7 @@ function Roles() {
         </tbody>
       </table>
     </Glass>
+    </>
   )
 }
 
