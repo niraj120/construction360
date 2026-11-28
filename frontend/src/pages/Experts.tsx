@@ -72,10 +72,10 @@ export default function Experts() {
               </div>
               <div className="mt-4 flex flex-wrap gap-1.5">{e.expertise.map((x) => <Badge key={x} tone="gray">{x}</Badge>)}</div>
               <div className="mt-4 space-y-1.5 text-xs text-muted">
-                <div className="flex items-center gap-2"><Clock size={12} />{e.hours}</div>
-                <div className="flex items-center gap-2"><Languages size={12} />{e.languages.join(', ')}</div>
+                {e.hours && <div className="flex items-center gap-2"><Clock size={12} />{e.hours}</div>}
+                {e.languages.length > 0 && <div className="flex items-center gap-2"><Languages size={12} />{e.languages.join(', ')}</div>}
                 <div className="flex items-center gap-2"><Phone size={12} /><span className="select-all font-mono">{e.phone}</span><IconButton label="Copy number" className="h-6 w-6" onClick={() => copy(e.phone)}><Copy size={11} /></IconButton></div>
-                <div className="flex items-center gap-2"><Mail size={12} /><span className="select-all">{e.email}</span></div>
+                {e.email && <div className="flex items-center gap-2"><Mail size={12} /><span className="select-all">{e.email}</span></div>}
               </div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {e.projectIds.map((pid) => { const p = projects.find((x) => x.id === pid); return p && <span key={pid} className="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold" style={{ background: `${p.color}22`, color: p.color }}>{p.code}</span> })}
