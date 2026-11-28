@@ -115,7 +115,7 @@ export default function Training() {
 
 function UploadMedia({ open, onClose, topics }: { open: boolean; onClose: () => void; topics: string[] }) {
   const { saveMedia, currentUserId } = useStore()
-  const [f, setF] = useState({ title: '', description: '', topic: topics[0] ?? 'Safety', mandatory: false })
+  const [f, setF] = useState({ title: '', description: '', topic: topics[0] ?? 'Concrete', mandatory: false })
   const [file, setFile] = useState<File | null>(null)
   const submit = () => {
     if (!f.title.trim()) return toast.error('Title is required.')
@@ -129,7 +129,7 @@ function UploadMedia({ open, onClose, topics }: { open: boolean; onClose: () => 
     }
     saveMedia(item)
     toast.success('Uploaded · sent for review')
-    setF({ title: '', description: '', topic: topics[0] ?? 'Safety', mandatory: false }); setFile(null); onClose()
+    setF({ title: '', description: '', topic: topics[0] ?? 'Concrete', mandatory: false }); setFile(null); onClose()
   }
   return (
     <Modal open={open} onClose={onClose} title="Upload training media" footer={<><Button variant="ghost" onClick={onClose}>Cancel</Button><Button onClick={submit}>Submit for review</Button></>}>

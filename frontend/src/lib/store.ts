@@ -247,8 +247,14 @@ export const useStore = create<Store>()(
     },
     {
       name: 'fieldops-demo',
-      version: 3,
+      version: 4,
       migrate: (persisted, version) => {
+        // v4: sample data replaced with the Quality department's real checklists, method statements and formats.
+        // Older saved demo data (safety audits etc.) is dropped; only the signed-in demo role is kept.
+        if (version < 4) {
+          const old = persisted as Partial<Store>
+          return { ...initialData(), currentUserId: old.currentUserId ?? 'u1' } as Store
+        }
         const s = persisted as Partial<Data>
         // v3: field user u4 renamed from Aman to Paresh
         if (version < 3) {

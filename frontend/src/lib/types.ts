@@ -79,6 +79,10 @@ export interface FormTemplate {
   fields: FormField[]
   approvalFlowId: string
   updatedAt: string
+  /** Format number printed on the original paper checklist. */
+  formatNo?: string
+  /** Original checklist PDF this form was built from. */
+  referenceUrl?: string
 }
 
 export type VisitStatus =

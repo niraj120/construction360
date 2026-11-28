@@ -50,7 +50,7 @@ export const useNav = (): NavItem[] => {
     { to: '/inspections', label: me.role === 'field' ? 'Checklist' : 'Inspections', icon: ClipboardCheck, group: 'Field work' },
   ]
   if (canApprove) items.push({ to: '/approvals', label: 'Approvals', icon: BadgeCheck, badge: pending.total, group: 'Field work' })
-  if (canForms) items.push({ to: '/forms', label: 'Form Builder', icon: Wand2, group: 'Field work' })
+  if (canForms) items.push({ to: '/forms', label: 'Checklist Forms', icon: Wand2, group: 'Field work' })
   docModules.filter((m) => m.enabled).forEach((m) => items.push({ to: `/docs/${m.slug}`, label: m.name, icon: docIcons[m.icon], group: 'Knowledge hub' }))
   items.push({ to: '/training', label: 'Training', icon: PlayCircle, group: 'Knowledge hub' })
   items.push({ to: '/experts', label: 'Experts', icon: Users2, group: 'Knowledge hub' })

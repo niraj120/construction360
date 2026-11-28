@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, BadgeCheck, CalendarClock, CheckCircle2, Circle, CornerUpLeft, LocateFixed, MapPin, MessageSquareWarning, Phone, Send, User, XCircle } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, CalendarClock, CheckCircle2, Circle, CornerUpLeft, FileText, LocateFixed, MapPin, MessageSquareWarning, Phone, Send, User, XCircle } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { FieldRenderer, isAnswered, isVisible } from '@/components/FieldRenderer'
@@ -89,6 +89,7 @@ export default function VisitRunner() {
               <span className="inline-flex items-center gap-1.5"><MapPin size={14} />{site?.name}, {site?.address} · {project?.name}</span>
               <span className="inline-flex items-center gap-1.5"><CalendarClock size={14} />Due {fmtDateTime(v.dueDate)}</span>
               <span className="inline-flex items-center gap-1.5"><User size={14} />{assignee?.name}</span>
+              {t.referenceUrl && <a href={t.referenceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-brand-700 hover:underline dark:text-brand-300"><FileText size={14} />Original checklist{t.formatNo ? ` · ${t.formatNo}` : ''}</a>}
             </div>
           </div>
           <div className="flex items-center gap-4">

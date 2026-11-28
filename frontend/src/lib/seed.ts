@@ -12,9 +12,12 @@ import type {
   User,
   Visit,
 } from './types'
+import { checklistTemplates } from './checklists'
+import { formatCategories, libraryDocs, methodCategories } from './library'
 import { daysFromNow } from './utils'
 
-// All data below is sample data for the clickable demo.
+// Checklists, method statements and formats are the Quality department's real documents (see checklists.ts, library.ts).
+// Projects, people, visits, training and experts are sample data for the demo.
 
 export const seedRoles: Role[] = [
   {
@@ -43,179 +46,123 @@ export const seedRoles: Role[] = [
 ]
 
 export const seedProjects: Project[] = [
-  { id: 'p1', code: 'MTR-03', name: 'Metro Line 3 Depot', location: 'Pune', color: '#0eb09a' },
-  { id: 'p2', code: 'SOL-02', name: 'Solar Park Phase II', location: 'Jodhpur', color: '#f59e0b' },
-  { id: 'p3', code: 'NH-48', name: 'NH-48 Widening', location: 'Vadodara', color: '#6366f1' },
-  { id: 'p4', code: 'WTP-01', name: 'Water Treatment Plant', location: 'Nagpur', color: '#0ea5e9' },
+  { id: 'p1', code: 'RVT-01', name: 'Riverside Towers', location: 'Thane', color: '#0eb09a' },
+  { id: 'p2', code: 'PLM-02', name: 'Palm Heights Phase II', location: 'Mumbai', color: '#f59e0b' },
+  { id: 'p3', code: 'GRN-03', name: 'Greenfield Villas', location: 'Pune', color: '#6366f1' },
+  { id: 'p4', code: 'BAY-04', name: 'Bayview Residences', location: 'Navi Mumbai', color: '#0ea5e9' },
 ]
 
 export const seedSites: Site[] = [
-  { id: 's1', projectId: 'p1', name: 'Depot Block A', address: 'Hinjewadi Phase 3' },
-  { id: 's2', projectId: 'p1', name: 'Stabling Yard', address: 'Maan Road' },
-  { id: 's3', projectId: 'p2', name: 'Inverter Station 4', address: 'Bhadla Sector 2' },
-  { id: 's4', projectId: 'p2', name: 'Module Field C', address: 'Bhadla Sector 5' },
-  { id: 's5', projectId: 'p3', name: 'Chainage 112–118 km', address: 'Karjan Toll' },
-  { id: 's6', projectId: 'p4', name: 'Clarifier Unit', address: 'Gorewada' },
+  { id: 's1', projectId: 'p1', name: 'Tower A · Floors 18–24', address: 'Ghodbunder Road' },
+  { id: 's2', projectId: 'p1', name: 'Podium & Basement', address: 'Ghodbunder Road' },
+  { id: 's3', projectId: 'p2', name: 'Tower 2 · Mivan Floors', address: 'Lower Parel' },
+  { id: 's4', projectId: 'p2', name: 'Clubhouse', address: 'Lower Parel' },
+  { id: 's5', projectId: 'p3', name: 'Villa Cluster C', address: 'Hinjewadi Phase 3' },
+  { id: 's6', projectId: 'p4', name: 'Tower B · Finishing', address: 'Kharghar Sector 20' },
 ]
 
 export const seedUsers: User[] = [
-  { id: 'u1', name: 'Ananya Rao', email: 'head@fieldops.demo', phone: '+91 90000 10001', role: 'head', title: 'Head of Quality & Inspection', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
-  { id: 'u2', name: 'Kavya Iyer', email: 'kavya@fieldops.demo', phone: '+91 90000 10002', role: 'admin', title: 'Platform Admin', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
-  { id: 'u3', name: 'Rohit Deshmukh', email: 'rohit@fieldops.demo', phone: '+91 90000 10003', role: 'approver', title: 'QA Manager', projectIds: ['p1', 'p3'], active: true },
-  { id: 'u4', name: 'Paresh Verma', email: 'paresh@fieldops.demo', phone: '+91 90000 10004', role: 'field', title: 'Site Inspector', projectIds: ['p1', 'p2'], active: true },
-  { id: 'u5', name: 'Sneha Patil', email: 'sneha@fieldops.demo', phone: '+91 90000 10005', role: 'field', title: 'Site Inspector', projectIds: ['p3', 'p4'], active: true },
-  { id: 'u6', name: 'Farhan Sheikh', email: 'farhan@fieldops.demo', phone: '+91 90000 10006', role: 'viewer', title: 'Internal Auditor', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
+  { id: 'u1', name: 'Ananya Rao', email: 'head@fieldops.demo', phone: '+91 90000 10001', role: 'head', title: 'Head of Quality', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
+  { id: 'u2', name: 'Kavya Iyer', email: 'kavya@fieldops.demo', phone: '+91 90000 10002', role: 'admin', title: 'Quality Platform Admin', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
+  { id: 'u3', name: 'Rohit Deshmukh', email: 'rohit@fieldops.demo', phone: '+91 90000 10003', role: 'approver', title: 'QA/QC Manager', projectIds: ['p1', 'p3'], active: true },
+  { id: 'u4', name: 'Paresh Verma', email: 'paresh@fieldops.demo', phone: '+91 90000 10004', role: 'field', title: 'Quality Engineer', projectIds: ['p1', 'p2'], active: true },
+  { id: 'u5', name: 'Sneha Patil', email: 'sneha@fieldops.demo', phone: '+91 90000 10005', role: 'field', title: 'Quality Engineer', projectIds: ['p3', 'p4'], active: true },
+  { id: 'u6', name: 'Farhan Sheikh', email: 'farhan@fieldops.demo', phone: '+91 90000 10006', role: 'viewer', title: 'Quality Auditor', projectIds: ['p1', 'p2', 'p3', 'p4'], active: true },
 ]
 
 export const seedFlows: ApprovalFlow[] = [
   {
     id: 'f1',
-    name: 'Site inspection · Manager, Head if score < 70',
-    levels: [{ role: 'approver', label: 'QA Manager review', slaHours: 24 }],
+    name: 'Quality inspection · QA Manager, Head if score < 70',
+    levels: [{ role: 'approver', label: 'QA/QC Manager review', slaHours: 24 }],
     escalateBelowScore: 70,
   },
   { id: 'f2', name: 'Content publishing · 1 level', levels: [{ role: 'approver', label: 'Content review', slaHours: 48 }] },
-  { id: 'f3', name: 'Quick check · 1 level', levels: [{ role: 'approver', label: 'Supervisor sign-off', slaHours: 24 }] },
+  { id: 'f3', name: 'Quick check · 1 level', levels: [{ role: 'approver', label: 'Quality sign-off', slaHours: 24 }] },
 ]
 
-export const seedTemplates: FormTemplate[] = [
-  {
-    id: 't1',
-    name: 'Site Safety Audit',
-    description: 'Weekly HSE walk-through covering PPE, scaffolding, electrical and housekeeping.',
-    category: 'Safety',
-    version: 3,
-    status: 'published',
-    approvalFlowId: 'f1',
-    updatedAt: daysFromNow(-6),
-    fields: [
-      { id: 'q0', type: 'section', label: 'Personal protective equipment' },
-      { id: 'q1', type: 'passfail', label: 'All workers wearing helmets, shoes and vests', required: true, weight: 3 },
-      { id: 'q2', type: 'number', label: 'Number of workers on site', required: true },
-      { id: 'q3', type: 'photo', label: 'Photo of PPE compliance at entry gate', required: true },
-      { id: 'q4', type: 'section', label: 'Work at height' },
-      { id: 'q5', type: 'passfail', label: 'Scaffolding tagged and inspected', required: true, weight: 3 },
-      { id: 'q6', type: 'textarea', label: 'Describe the scaffolding defect', showIf: { fieldId: 'q5', equals: 'fail' }, required: true },
-      { id: 'q7', type: 'passfail', label: 'Fall arrest harness in use above 2 m', required: true, weight: 2 },
-      { id: 'q8', type: 'section', label: 'Electrical & housekeeping' },
-      { id: 'q9', type: 'passfail', label: 'Distribution boards closed and earthed', required: true, weight: 2 },
-      { id: 'q10', type: 'select', label: 'Housekeeping condition', options: ['Good', 'Average', 'Poor'], required: true },
-      { id: 'q11', type: 'rating', label: 'Overall site safety culture', help: '1 = poor, 5 = excellent' },
-      { id: 'q12', type: 'signature', label: 'Site in-charge signature', required: true },
-    ],
-  },
-  {
-    id: 't2',
-    name: 'Concrete Pour Checklist',
-    description: 'Pre-pour and during-pour checks for slabs, beams and columns.',
-    category: 'Quality',
-    version: 2,
-    status: 'published',
-    approvalFlowId: 'f1',
-    updatedAt: daysFromNow(-12),
-    fields: [
-      { id: 'c1', type: 'text', label: 'Pour location / grid reference', required: true },
-      { id: 'c2', type: 'select', label: 'Concrete grade', options: ['M20', 'M25', 'M30', 'M35', 'M40'], required: true },
-      { id: 'c3', type: 'passfail', label: 'Reinforcement checked against drawing', required: true, weight: 3 },
-      { id: 'c4', type: 'passfail', label: 'Cover blocks placed', required: true, weight: 2 },
-      { id: 'c5', type: 'number', label: 'Slump value (mm)', required: true },
-      { id: 'c6', type: 'yesno', label: 'Cube samples taken', required: true },
-      { id: 'c7', type: 'photo', label: 'Photo of pour in progress' },
-      { id: 'c8', type: 'signature', label: 'Engineer signature', required: true },
-    ],
-  },
-  {
-    id: 't3',
-    name: 'Solar Module Installation',
-    description: 'Mounting, torque and string-wiring checks for PV arrays.',
-    category: 'Electrical',
-    version: 1,
-    status: 'draft',
-    approvalFlowId: 'f3',
-    updatedAt: daysFromNow(-1),
-    fields: [
-      { id: 'm1', type: 'passfail', label: 'Module clamps torqued to spec', required: true, weight: 2 },
-      { id: 'm2', type: 'multiselect', label: 'Defects observed', options: ['Cracked glass', 'Hotspot', 'Loose MC4', 'Shading', 'None'] },
-      { id: 'm3', type: 'photo', label: 'String label photo' },
-    ],
-  },
-]
+export const seedTemplates: FormTemplate[] = checklistTemplates
 
-const pastAnswers = {
-  q1: 'pass', q2: 46, q5: 'pass', q7: 'fail', q9: 'pass', q10: 'Average', q11: 3,
+// Checklists used by the sample visits below.
+const PRE_POUR = 'cl-rcc-pre-pour-concrete-pour-card'
+const PLASTER = 'cl-internal-plastering-checklist'
+const TILING = 'cl-tiling-checklist-flooring-dado-kitchen-p'
+const WATERPROOF = 'cl-waterproofing-wc-bath-kitchen-sunk-refug'
+const MASONRY = 'cl-masonry-work-clearance'
+const POST_POUR = 'cl-rcc-post-pour-checklist'
+
+/** Sample answers for a submitted visit: every check passes except the first `fails` pass/fail items. */
+const answered = (templateId: string, fails = 0) => {
+  const t = checklistTemplates.find((x) => x.id === templateId)
+  const answers: Record<string, unknown> = {}
+  const failed: string[] = []
+  for (const f of t?.fields ?? []) {
+    if (f.type === 'passfail') {
+      const fail = failed.length < fails
+      answers[f.id] = fail ? 'fail' : 'pass'
+      if (fail) failed.push(f.id)
+    } else if (f.type === 'yesno') answers[f.id] = 'yes'
+    else if (f.type === 'select' && f.options?.length) answers[f.id] = f.options[0]
+  }
+  return { answers, failed }
+}
+const sample = (templateId: string, fails = 0, note?: string) => {
+  const { answers, failed } = answered(templateId, fails)
+  return { answers, notes: note && failed[0] ? { [failed[0]]: note } : {} }
 }
 
 export const seedVisits: Visit[] = [
-  { id: 'v1', templateId: 't1', templateVersion: 3, projectId: 'p1', siteId: 's1', assigneeId: 'u4', dueDate: daysFromNow(0, 17), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [{ at: daysFromNow(-2), by: 'u2', action: 'created' }] },
-  { id: 'v2', templateId: 't2', templateVersion: 2, projectId: 'p1', siteId: 's2', assigneeId: 'u4', dueDate: daysFromNow(1), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [{ at: daysFromNow(-1), by: 'u3', action: 'created' }] },
-  { id: 'v3', templateId: 't1', templateVersion: 3, projectId: 'p2', siteId: 's3', assigneeId: 'u4', dueDate: daysFromNow(-1), status: 'submitted', answers: pastAnswers, notes: { q7: 'Two workers on mezzanine without harness; stopped work and briefed.' }, score: 77, submittedAt: daysFromNow(-1, 15), checkIn: { at: daysFromNow(-1, 13), lat: 26.53, lng: 72.06 }, currentLevel: 0, history: [{ at: daysFromNow(-3), by: 'u2', action: 'created' }, { at: daysFromNow(-1, 15), by: 'u4', action: 'submitted' }] },
-  { id: 'v4', templateId: 't1', templateVersion: 3, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-2), status: 'submitted', answers: { ...pastAnswers, q1: 'fail', q9: 'fail', q10: 'Poor' }, notes: { q1: '6 workers without shoes near batching plant.' }, score: 46, submittedAt: daysFromNow(-2, 16), currentLevel: 1, history: [{ at: daysFromNow(-4), by: 'u2', action: 'created' }, { at: daysFromNow(-2, 16), by: 'u5', action: 'submitted' }, { at: daysFromNow(-1, 11), by: 'u3', action: 'approved', level: 1, comment: 'Escalating: score below 70.' }] },
-  { id: 'v5', templateId: 't2', templateVersion: 2, projectId: 'p4', siteId: 's6', assigneeId: 'u5', dueDate: daysFromNow(-5), status: 'approved', answers: { c1: 'Clarifier wall W2', c2: 'M30', c3: 'pass', c4: 'pass', c5: 95, c6: 'yes' }, notes: {}, score: 100, submittedAt: daysFromNow(-5, 12), currentLevel: 2, history: [{ at: daysFromNow(-7), by: 'u2', action: 'created' }, { at: daysFromNow(-5, 12), by: 'u5', action: 'submitted' }, { at: daysFromNow(-4), by: 'u3', action: 'approved', level: 1 }, { at: daysFromNow(-4, 14), by: 'u1', action: 'approved', level: 2 }] },
-  { id: 'v6', templateId: 't1', templateVersion: 3, projectId: 'p1', siteId: 's1', assigneeId: 'u4', dueDate: daysFromNow(-8), status: 'approved', answers: pastAnswers, notes: {}, score: 84, submittedAt: daysFromNow(-8, 12), currentLevel: 2, history: [{ at: daysFromNow(-8, 12), by: 'u4', action: 'submitted' }, { at: daysFromNow(-7), by: 'u3', action: 'approved', level: 1 }, { at: daysFromNow(-7, 15), by: 'u1', action: 'approved', level: 2 }] },
-  { id: 'v7', templateId: 't2', templateVersion: 2, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-3), status: 'sent_back', answers: { c1: 'Pier P14', c2: 'M35', c3: 'pass' }, notes: {}, submittedAt: daysFromNow(-3, 12), currentLevel: 0, history: [{ at: daysFromNow(-3, 12), by: 'u5', action: 'submitted' }, { at: daysFromNow(-2), by: 'u3', action: 'sent_back', level: 1, comment: 'Slump value and cube sample details missing.' }] },
-  { id: 'v8', templateId: 't1', templateVersion: 3, projectId: 'p2', siteId: 's4', assigneeId: 'u4', dueDate: daysFromNow(3), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [] },
-  { id: 'v9', templateId: 't1', templateVersion: 3, projectId: 'p4', siteId: 's6', assigneeId: 'u5', dueDate: daysFromNow(-12), status: 'approved', answers: pastAnswers, notes: {}, score: 69, submittedAt: daysFromNow(-12, 12), currentLevel: 2, history: [] },
-  { id: 'v10', templateId: 't1', templateVersion: 3, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-16), status: 'approved', answers: pastAnswers, notes: {}, score: 72, submittedAt: daysFromNow(-16, 12), currentLevel: 2, history: [] },
-  { id: 'v11', templateId: 't2', templateVersion: 2, projectId: 'p1', siteId: 's2', assigneeId: 'u4', dueDate: daysFromNow(-20), status: 'approved', answers: {}, notes: {}, score: 91, submittedAt: daysFromNow(-20, 12), currentLevel: 2, history: [] },
-  { id: 'v12', templateId: 't1', templateVersion: 3, projectId: 'p2', siteId: 's3', assigneeId: 'u4', dueDate: daysFromNow(-24), status: 'rejected', answers: {}, notes: {}, score: 38, submittedAt: daysFromNow(-24, 12), currentLevel: 1, history: [] },
+  { id: 'v1', templateId: PRE_POUR, templateVersion: 1, projectId: 'p1', siteId: 's1', assigneeId: 'u4', dueDate: daysFromNow(0, 17), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [{ at: daysFromNow(-2), by: 'u2', action: 'created' }] },
+  { id: 'v2', templateId: TILING, templateVersion: 1, projectId: 'p1', siteId: 's2', assigneeId: 'u4', dueDate: daysFromNow(1), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [{ at: daysFromNow(-1), by: 'u3', action: 'created' }] },
+  { id: 'v3', templateId: PRE_POUR, templateVersion: 1, projectId: 'p2', siteId: 's3', assigneeId: 'u4', dueDate: daysFromNow(-1), status: 'submitted', ...sample(PRE_POUR, 3, 'Cover blocks missing at beam B12 bottom; contractor placing 25 mm blocks before clearance.'), score: 77, submittedAt: daysFromNow(-1, 15), checkIn: { at: daysFromNow(-1, 13), lat: 19.0, lng: 72.83 }, currentLevel: 0, history: [{ at: daysFromNow(-3), by: 'u2', action: 'created' }, { at: daysFromNow(-1, 15), by: 'u4', action: 'submitted' }] },
+  { id: 'v4', templateId: PLASTER, templateVersion: 1, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-2), status: 'submitted', ...sample(PLASTER, 6, 'Wall out of plumb by 8 mm in living room; hollow sound near window jamb.'), score: 46, submittedAt: daysFromNow(-2, 16), currentLevel: 1, history: [{ at: daysFromNow(-4), by: 'u2', action: 'created' }, { at: daysFromNow(-2, 16), by: 'u5', action: 'submitted' }, { at: daysFromNow(-1, 11), by: 'u3', action: 'approved', level: 1, comment: 'Escalating: score below 70.' }] },
+  { id: 'v5', templateId: WATERPROOF, templateVersion: 1, projectId: 'p4', siteId: 's6', assigneeId: 'u5', dueDate: daysFromNow(-5), status: 'approved', ...sample(WATERPROOF), score: 100, submittedAt: daysFromNow(-5, 12), currentLevel: 2, history: [{ at: daysFromNow(-7), by: 'u2', action: 'created' }, { at: daysFromNow(-5, 12), by: 'u5', action: 'submitted' }, { at: daysFromNow(-4), by: 'u3', action: 'approved', level: 1 }, { at: daysFromNow(-4, 14), by: 'u1', action: 'approved', level: 2 }] },
+  { id: 'v6', templateId: PRE_POUR, templateVersion: 1, projectId: 'p1', siteId: 's1', assigneeId: 'u4', dueDate: daysFromNow(-8), status: 'approved', ...sample(PRE_POUR, 2), score: 84, submittedAt: daysFromNow(-8, 12), currentLevel: 2, history: [{ at: daysFromNow(-8, 12), by: 'u4', action: 'submitted' }, { at: daysFromNow(-7), by: 'u3', action: 'approved', level: 1 }, { at: daysFromNow(-7, 15), by: 'u1', action: 'approved', level: 2 }] },
+  { id: 'v7', templateId: MASONRY, templateVersion: 1, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-3), status: 'sent_back', answers: {}, notes: {}, submittedAt: daysFromNow(-3, 12), currentLevel: 0, history: [{ at: daysFromNow(-3, 12), by: 'u5', action: 'submitted' }, { at: daysFromNow(-2), by: 'u3', action: 'sent_back', level: 1, comment: 'MEP sleeve positions and lintel details missing. Please complete and resubmit.' }] },
+  { id: 'v8', templateId: WATERPROOF, templateVersion: 1, projectId: 'p2', siteId: 's4', assigneeId: 'u4', dueDate: daysFromNow(3), status: 'scheduled', answers: {}, notes: {}, currentLevel: 0, history: [] },
+  { id: 'v9', templateId: POST_POUR, templateVersion: 1, projectId: 'p4', siteId: 's6', assigneeId: 'u5', dueDate: daysFromNow(-12), status: 'approved', ...sample(POST_POUR, 4), score: 69, submittedAt: daysFromNow(-12, 12), currentLevel: 2, history: [] },
+  { id: 'v10', templateId: PLASTER, templateVersion: 1, projectId: 'p3', siteId: 's5', assigneeId: 'u5', dueDate: daysFromNow(-16), status: 'approved', ...sample(PLASTER, 3), score: 72, submittedAt: daysFromNow(-16, 12), currentLevel: 2, history: [] },
+  { id: 'v11', templateId: TILING, templateVersion: 1, projectId: 'p1', siteId: 's2', assigneeId: 'u4', dueDate: daysFromNow(-20), status: 'approved', ...sample(TILING, 1), score: 91, submittedAt: daysFromNow(-20, 12), currentLevel: 2, history: [] },
+  { id: 'v12', templateId: POST_POUR, templateVersion: 1, projectId: 'p2', siteId: 's3', assigneeId: 'u4', dueDate: daysFromNow(-24), status: 'rejected', ...sample(POST_POUR, 9), score: 38, submittedAt: daysFromNow(-24, 12), currentLevel: 1, history: [] },
 ]
 
 export const seedDocModules: DocModule[] = [
   {
     id: 'dm1', slug: 'library', name: 'Methodology', icon: 'book', enabled: true, approvalFlowId: 'f2',
-    description: 'Method statements, SOPs, standards and manuals to follow on site.',
-    categories: ['SOPs', 'Standards & Codes', 'Manuals', 'Policies', 'Drawings'],
+    description: 'Approved method statements to follow on site, by trade.',
+    categories: methodCategories,
   },
   {
     id: 'dm2', slug: 'formats', name: 'Formats', icon: 'ruler', enabled: true, approvalFlowId: 'f2',
-    description: 'Blank standard formats and templates to download and fill.',
-    categories: ['Reports', 'Permits', 'Letters', 'Measurement Sheets', 'Registers'],
+    description: 'Standard quality formats, registers and templates to download and fill.',
+    categories: formatCategories,
   },
 ]
 
-const doc = (d: Partial<DocItem> & Pick<DocItem, 'id' | 'moduleId' | 'title' | 'category'>): DocItem => ({
-  description: '', projectIds: [], fileType: 'pdf', sizeKb: 820, version: 1, status: 'published', ownerId: 'u2',
-  updatedAt: daysFromNow(-10), tags: [], history: [], ...d,
-})
-
-export const seedDocs: DocItem[] = [
-  doc({ id: 'd1', moduleId: 'dm1', title: 'Work at Height SOP', code: 'SOP-HSE-004', category: 'SOPs', description: 'Procedure for scaffolding, ladders and fall protection above 2 m.', version: 4, tags: ['safety', 'scaffolding'], updatedAt: daysFromNow(-3), sizeKb: 1240 }),
-  doc({ id: 'd2', moduleId: 'dm1', title: 'IS 456:2000 Plain & Reinforced Concrete', code: 'STD-IS-456', category: 'Standards & Codes', description: 'Code of practice for concrete works.', sizeKb: 5320, tags: ['concrete'] }),
-  doc({ id: 'd3', moduleId: 'dm1', title: 'PV Array Installation Manual', category: 'Manuals', projectIds: ['p2'], description: 'OEM manual for module mounting and string wiring.', sizeKb: 8800, version: 2, tags: ['solar'] }),
-  doc({ id: 'd4', moduleId: 'dm1', title: 'Permit to Work Policy', code: 'POL-HSE-001', category: 'Policies', fileType: 'docx', description: 'When a PTW is required and who signs it.', version: 3, sizeKb: 310 }),
-  doc({ id: 'd5', moduleId: 'dm1', title: 'Depot Block A — GA Drawing', category: 'Drawings', projectIds: ['p1'], fileType: 'img', sizeKb: 2900, version: 6, updatedAt: daysFromNow(-1) }),
-  doc({ id: 'd6', moduleId: 'dm1', title: 'Excavation & Shoring SOP', code: 'SOP-HSE-009', category: 'SOPs', status: 'review', description: 'New SOP for trenches deeper than 1.5 m.', updatedAt: daysFromNow(0, 9), history: [{ at: daysFromNow(0, 9), by: 'u2', action: 'submitted' }] }),
-  doc({ id: 'd7', moduleId: 'dm1', title: 'Highway Traffic Diversion Plan', category: 'Drawings', projectIds: ['p3'], status: 'draft', fileType: 'pdf' }),
-  doc({ id: 'd8', moduleId: 'dm2', title: 'Daily Progress Report', code: 'FMT-PRJ-001', category: 'Reports', fileType: 'xlsx', version: 5, sizeKb: 84, tags: ['daily'] }),
-  doc({ id: 'd9', moduleId: 'dm2', title: 'Hot Work Permit', code: 'FMT-HSE-012', category: 'Permits', fileType: 'docx', version: 2, sizeKb: 66 }),
-  doc({ id: 'd10', moduleId: 'dm2', title: 'Non-Conformance Report', code: 'FMT-QA-007', category: 'Reports', fileType: 'docx', version: 3, sizeKb: 72, updatedAt: daysFromNow(-2) }),
-  doc({ id: 'd11', moduleId: 'dm2', title: 'Measurement Book Sheet', code: 'FMT-QS-003', category: 'Measurement Sheets', fileType: 'xlsx', sizeKb: 48 }),
-  doc({ id: 'd12', moduleId: 'dm2', title: 'Material Inspection Register', code: 'FMT-QA-015', category: 'Registers', fileType: 'xlsx', sizeKb: 52 }),
-  doc({ id: 'd13', moduleId: 'dm2', title: 'Site Instruction Letter', code: 'FMT-PRJ-020', category: 'Letters', fileType: 'docx', status: 'review', sizeKb: 40, history: [{ at: daysFromNow(-1), by: 'u2', action: 'submitted' }] }),
-]
+export const seedDocs: DocItem[] = libraryDocs
 
 export const seedMedia: MediaItem[] = [
-  { id: 'md1', title: 'Wearing a full-body harness correctly', description: 'Step-by-step fitting and anchor point selection.', kind: 'video', topic: 'Safety', durationSec: 312, hue: 168, mandatory: true, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-4), views: 128 },
-  { id: 'md2', title: 'Scaffold tag system explained', description: 'Green, yellow and red tags and what each allows.', kind: 'video', topic: 'Safety', durationSec: 245, hue: 38, mandatory: true, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-9), views: 96 },
-  { id: 'md3', title: 'Slump test on site', description: 'Running a slump cone test and reading the result.', kind: 'video', topic: 'Quality', durationSec: 420, hue: 220, mandatory: false, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-15), views: 64 },
-  { id: 'md4', title: 'Good vs bad rebar cover', description: 'Real photos from Depot Block A pours.', kind: 'photo', topic: 'Quality', hue: 260, mandatory: false, status: 'published', ownerId: 'u3', updatedAt: daysFromNow(-6), views: 41 },
-  { id: 'md5', title: 'MC4 connector crimping', description: 'Common crimping mistakes that cause hotspots.', kind: 'video', topic: 'Electrical', durationSec: 198, hue: 10, mandatory: false, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-2), views: 22 },
-  { id: 'md6', title: 'Housekeeping benchmarks', description: 'Photo set of what a "Good" rating looks like.', kind: 'photo', topic: 'Safety', hue: 140, mandatory: false, status: 'published', ownerId: 'u3', updatedAt: daysFromNow(-20), views: 77 },
-  { id: 'md7', title: 'Fire extinguisher PASS method', description: 'Pull, Aim, Squeeze, Sweep.', kind: 'video', topic: 'Safety', durationSec: 150, hue: 350, mandatory: false, status: 'review', ownerId: 'u2', updatedAt: daysFromNow(0, 8), views: 0 },
+  { id: 'md1', title: 'Checking rebar before a slab pour', description: 'Bar size, spacing, laps and cover against the drawing.', kind: 'video', topic: 'Reinforcement', durationSec: 312, hue: 168, mandatory: true, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-4), views: 128 },
+  { id: 'md2', title: 'Aluminium formwork alignment checks', description: 'Plumb, level and joint sealing before concreting.', kind: 'video', topic: 'Formwork', durationSec: 245, hue: 38, mandatory: true, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-9), views: 96 },
+  { id: 'md3', title: 'Slump test on site', description: 'Running a slump cone test and reading the result.', kind: 'video', topic: 'Concrete', durationSec: 420, hue: 220, mandatory: false, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-15), views: 64 },
+  { id: 'md4', title: 'Good vs bad rebar cover', description: 'Site photos of correct and incorrect cover blocks.', kind: 'photo', topic: 'Reinforcement', hue: 260, mandatory: false, status: 'published', ownerId: 'u3', updatedAt: daysFromNow(-6), views: 41 },
+  { id: 'md5', title: 'Tile laying: level and lippage', description: 'Checking hollowness, joints and lippage with a straight edge.', kind: 'video', topic: 'Finishing', durationSec: 198, hue: 10, mandatory: false, status: 'published', ownerId: 'u2', updatedAt: daysFromNow(-2), views: 22 },
+  { id: 'md6', title: 'Plaster finish benchmarks', description: 'Photo set of what a "Good" plaster finish looks like.', kind: 'photo', topic: 'Plaster', hue: 140, mandatory: false, status: 'published', ownerId: 'u3', updatedAt: daysFromNow(-20), views: 77 },
+  { id: 'md7', title: 'Ponding test for toilet waterproofing', description: 'Pre- and post-ponding test, duration and how to record it.', kind: 'video', topic: 'Waterproofing', durationSec: 150, hue: 350, mandatory: false, status: 'review', ownerId: 'u2', updatedAt: daysFromNow(0, 8), views: 0 },
 ]
 
 export const seedExperts: Expert[] = [
-  { id: 'e1', name: 'Dr. Meera Kulkarni', designation: 'Structural Consultant', organisation: 'Kulkarni Structural Associates', kind: 'consultant', expertise: ['Structural', 'Concrete'], projectIds: ['p1', 'p4'], phone: '+91 90000 20001', whatsapp: '+91 90000 20001', email: 'meera@ksa.demo', hours: 'Mon–Sat · 9:00–18:00', languages: ['English', 'Marathi', 'Hindi'], active: true },
-  { id: 'e2', name: 'Vikram Rathore', designation: 'HSE Lead', organisation: 'In-house', kind: 'internal', expertise: ['Safety', 'Permits'], projectIds: ['p1', 'p2', 'p3', 'p4'], phone: '+91 90000 20002', whatsapp: '+91 90000 20002', email: 'vikram@fieldops.demo', hours: 'All days · 8:00–20:00', languages: ['English', 'Hindi'], active: true },
-  { id: 'e3', name: 'Anjali Mehta', designation: 'Solar Commissioning Engineer', organisation: 'SunGrid Systems', kind: 'vendor', expertise: ['Electrical', 'Solar PV'], projectIds: ['p2'], phone: '+91 90000 20003', whatsapp: '+91 90000 20003', email: 'anjali@sungrid.demo', hours: 'Mon–Fri · 9:30–18:30', languages: ['English', 'Hindi', 'Gujarati'], active: true },
-  { id: 'e4', name: 'Suresh Nair', designation: 'Highway Pavement Specialist', organisation: 'RoadTech Consultants', kind: 'consultant', expertise: ['Pavement', 'Geotech'], projectIds: ['p3'], phone: '+91 90000 20004', whatsapp: '+91 90000 20004', email: 'suresh@roadtech.demo', hours: 'Mon–Sat · 10:00–17:00', languages: ['English', 'Malayalam'], active: true },
-  { id: 'e5', name: 'Pooja Shah', designation: 'Process Engineer', organisation: 'AquaPure Engineering', kind: 'vendor', expertise: ['Water Treatment', 'Mechanical'], projectIds: ['p4'], phone: '+91 90000 20005', whatsapp: '+91 90000 20005', email: 'pooja@aquapure.demo', hours: 'Mon–Fri · 9:00–17:00', languages: ['English', 'Gujarati', 'Hindi'], active: true },
-  { id: 'e6', name: 'Arjun Bhat', designation: 'Electrical Systems Lead', organisation: 'In-house', kind: 'internal', expertise: ['Electrical', 'Earthing'], projectIds: ['p1', 'p2', 'p4'], phone: '+91 90000 20006', whatsapp: '+91 90000 20006', email: 'arjun@fieldops.demo', hours: 'Mon–Sat · 9:00–19:00', languages: ['English', 'Kannada', 'Hindi'], active: true },
+  { id: 'e1', name: 'Dr. Meera Kulkarni', designation: 'Structural Consultant', organisation: 'Kulkarni Structural Associates', kind: 'consultant', expertise: ['Structure', 'Concrete'], projectIds: ['p1', 'p4'], phone: '+91 90000 20001', whatsapp: '+91 90000 20001', email: 'meera@ksa.demo', hours: 'Mon–Sat · 9:00–18:00', languages: ['English', 'Marathi', 'Hindi'], active: true },
+  { id: 'e2', name: 'Vikram Rathore', designation: 'Quality Lead', organisation: 'In-house', kind: 'internal', expertise: ['QA/QC', 'Audits', 'NCRs'], projectIds: ['p1', 'p2', 'p3', 'p4'], phone: '+91 90000 20002', whatsapp: '+91 90000 20002', email: 'vikram@fieldops.demo', hours: 'All days · 8:00–20:00', languages: ['English', 'Hindi'], active: true },
+  { id: 'e3', name: 'Anjali Mehta', designation: 'Waterproofing Specialist', organisation: 'DryShield Systems', kind: 'vendor', expertise: ['Waterproofing', 'Ponding tests'], projectIds: ['p2', 'p4'], phone: '+91 90000 20003', whatsapp: '+91 90000 20003', email: 'anjali@dryshield.demo', hours: 'Mon–Fri · 9:30–18:30', languages: ['English', 'Hindi', 'Gujarati'], active: true },
+  { id: 'e4', name: 'Suresh Nair', designation: 'Geotechnical Consultant', organisation: 'GeoSure Consultants', kind: 'consultant', expertise: ['Piling', 'Backfilling'], projectIds: ['p3'], phone: '+91 90000 20004', whatsapp: '+91 90000 20004', email: 'suresh@geosure.demo', hours: 'Mon–Sat · 10:00–17:00', languages: ['English', 'Malayalam'], active: true },
+  { id: 'e5', name: 'Pooja Shah', designation: 'Facade & Windows Engineer', organisation: 'Alumax Fenestration', kind: 'vendor', expertise: ['Aluminium windows', 'Water test'], projectIds: ['p2', 'p4'], phone: '+91 90000 20005', whatsapp: '+91 90000 20005', email: 'pooja@alumax.demo', hours: 'Mon–Fri · 9:00–17:00', languages: ['English', 'Gujarati', 'Hindi'], active: true },
+  { id: 'e6', name: 'Arjun Bhat', designation: 'Finishing Quality Lead', organisation: 'In-house', kind: 'internal', expertise: ['Plaster', 'Tiling', 'Painting'], projectIds: ['p1', 'p2', 'p4'], phone: '+91 90000 20006', whatsapp: '+91 90000 20006', email: 'arjun@fieldops.demo', hours: 'Mon–Sat · 9:00–19:00', languages: ['English', 'Kannada', 'Hindi'], active: true },
 ]
 
 export const seedNotifications: Notification[] = [
-  { id: 'n1', userRole: 'approver', title: 'Visit awaiting review', body: 'Site Safety Audit · Inverter Station 4 submitted by Paresh Verma', at: daysFromNow(-1, 15), read: false, link: '/approvals' },
-  { id: 'n2', userRole: 'head', title: 'Escalated: low score', body: 'NH-48 Chainage 112–118 km scored 46%', at: daysFromNow(-1, 11), read: false, link: '/approvals' },
-  { id: 'n3', userRole: 'field', title: 'Visit due today', body: 'Site Safety Audit · Depot Block A by 17:00', at: daysFromNow(0, 8), read: false, link: '/inspections' },
-  { id: 'n4', userRole: 'all', title: 'New SOP in review', body: 'Excavation & Shoring SOP submitted for publishing', at: daysFromNow(0, 9), read: false, link: '/approvals' },
+  { id: 'n1', userRole: 'approver', title: 'Visit awaiting review', body: 'RCC Pre-Pour & Concrete Pour Card · Tower 2 · Mivan Floors submitted by Paresh Verma', at: daysFromNow(-1, 15), read: false, link: '/approvals' },
+  { id: 'n2', userRole: 'head', title: 'Escalated: low score', body: 'Internal Plastering · Villa Cluster C scored 46%', at: daysFromNow(-1, 11), read: false, link: '/approvals' },
+  { id: 'n3', userRole: 'field', title: 'Visit due today', body: 'RCC Pre-Pour & Concrete Pour Card · Tower A · Floors 18–24 by 17:00', at: daysFromNow(0, 8), read: false, link: '/inspections' },
+  { id: 'n4', userRole: 'all', title: 'New training in review', body: 'Ponding test for toilet waterproofing submitted for publishing', at: daysFromNow(0, 9), read: false, link: '/approvals' },
 ]
